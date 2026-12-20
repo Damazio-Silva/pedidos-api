@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: pedidos-postgres
+    environment:
+      POSTGRES_DB: pedidos
+      POSTGRES_USER: pedidos
+      POSTGRES_PASSWORD: pedidos
+    ports:
+      - "5432:5432"
+    volumes:
+      - pedidos-dados:/var/lib/postgresql
+
+volumes:
+  pedidos-dados:
